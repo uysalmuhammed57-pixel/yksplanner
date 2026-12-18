@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -q YKSPlanner.zip -d project
+        run: unzip -q "$(ls yks-v*.zip | LC_ALL=C sort -V | tail -n1)" -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
